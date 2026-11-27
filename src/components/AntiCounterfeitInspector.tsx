@@ -55,6 +55,12 @@ export const AntiCounterfeitInspector: React.FC<AntiCounterfeitProps> = ({ guide
             <Sparkles className="w-5 h-5" />
             <h4 className="font-serif font-bold text-sm text-[#1A2421]">2. The Pure Zari Test</h4>
           </div>
+          <div className="w-full h-28 rounded-lg overflow-hidden border border-[#E8DEC8] relative">
+            <img src="/crafts/zari-scratch-test.jpg" alt="Macro Zari Scratch Test" className="w-full h-full object-cover" />
+            <span className="absolute bottom-1 right-1 bg-black/60 text-[9px] text-white px-1.5 py-0.5 rounded font-mono">
+              Pure Silk Core Macro
+            </span>
+          </div>
           <p className="text-[11px] text-[#6B726C] leading-relaxed">
             {guide.pure_zari_test.method}
           </p>
