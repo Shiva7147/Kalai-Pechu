@@ -47,7 +47,7 @@ const PRESETS = [
     artisan: 'Rameshbhai Prajapati',
     dialect: 'Kutchi-Hindi Dialect',
     photo: CRAFT_ASSETS.kutch.heroPottery,
-    spokenAudio: "Arre bhai yeh mitti ka unglazed matka hai. Kutch nadi ki mitti se chakk par 3 din me banaya hai. Iski kimat 2,200 rupaye hai.",
+    spokenAudio: "Arre bhai yeh mitti ka unglazed matka hai. Kutch nadi ki mitti se chakk par 3 din me banaya hai. Iski kimat 3,500 rupaye hai.",
     videoId: CRAFT_ASSETS.kutch.videoDocumentaryId,
     audioSnippet: CRAFT_ASSETS.kutch.audioVoiceNote
   }

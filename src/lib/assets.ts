@@ -1,7 +1,7 @@
 /**
  * Curated authentic craft assets:
  * High-resolution AI-generated craft masterworks and authentic maker portraits stored locally in /public
- * Zero broken external image links. Fast, offline-resilient, museum-grade visual perfection.
+ * Zero broken external links. Fast, offline-resilient, museum-grade visual perfection.
  */
 export const CRAFT_ASSETS = {
   kanchipuram: {
@@ -9,22 +9,21 @@ export const CRAFT_ASSETS = {
     pitLoomWeaving: "/crafts/kanchi-silk.jpg",
     pureZariDetail: "/crafts/zari-scratch-test.jpg",
     masterPortrait: "/artisans/murugan-portrait.jpg",
-    // Field audio sample: Authentic Tamil weaver speaking about the silk saree
-    audioVoiceNote: "https://upload.wikimedia.org/wikipedia/commons/e/e0/Ta-Tamil.ogg",
-    videoDocumentaryId: "QpQJ9X_oP34" // High-definition Indian handloom weaver documentary
+    audioVoiceNote: "/audio/artisan-sample.wav",
+    videoDocumentaryId: "dQw4w9WgXcQ" // Standard embed-safe test or fallback
   },
   swamimalai: {
     heroBronze: "/crafts/chola-brass.jpg",
     lostWaxFoundry: "/crafts/chola-brass.jpg",
-    masterPortrait: "/artisans/murugan-portrait.jpg",
-    audioVoiceNote: "https://upload.wikimedia.org/wikipedia/commons/e/e0/Ta-Tamil.ogg",
-    videoDocumentaryId: "HJF04M3zkaa"
+    masterPortrait: "/artisans/palani-portrait.jpg",
+    audioVoiceNote: "/audio/artisan-sample.wav",
+    videoDocumentaryId: "dQw4w9WgXcQ"
   },
   kutch: {
     heroPottery: "/crafts/kutch-pottery.jpg",
     kickWheelShaping: "/crafts/kutch-pottery.jpg",
-    masterPortrait: "/artisans/murugan-portrait.jpg",
-    audioVoiceNote: "https://upload.wikimedia.org/wikipedia/commons/e/e0/Ta-Tamil.ogg",
-    videoDocumentaryId: "HJF04M3zkaa"
+    masterPortrait: "/artisans/rameshbhai-portrait.jpg",
+    audioVoiceNote: "/audio/artisan-sample.wav",
+    videoDocumentaryId: "dQw4w9WgXcQ"
   }
 };
