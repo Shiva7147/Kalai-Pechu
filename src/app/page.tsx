@@ -82,9 +82,10 @@ export default function Home() {
   const animationFrameRef = useRef<number | null>(null);
   const speechRecognitionRef = useRef<unknown>(null);
 
-  // Initialize on mount: auto-populate canonical Kanchipuram flagship product so all views have rich data
+  // Initialize on mount: auto-populate canonical Kanchipuram flagship product without auto-speaking
   useEffect(() => {
-    runPreset(PRESETS[0]);
+    // Populate product state silently so all views are filled without annoying unsolicited speech
+    handleProcessAudioStory(PRESETS[0].spokenAudio, PRESETS[0].photo, false);
   }, []);
 
   // Visualizer loop with Wispr Flow palette
@@ -162,7 +163,7 @@ export default function Home() {
     handleProcessAudioStory(monologue, selectedPhoto);
   };
 
-  const handleProcessAudioStory = async (text: string, photoOverride?: string) => {
+  const handleProcessAudioStory = async (text: string, photoOverride?: string, shouldAutoSpeak = false) => {
     setIsProcessing(true);
     const photoToUse = photoOverride || selectedPhoto;
     try {
@@ -179,7 +180,9 @@ export default function Home() {
       if (data.product) {
         setProduct(data.product);
         setIsPublished(false);
-        triggerReadback(data.product.spoken_confirmation_script);
+        if (shouldAutoSpeak) {
+          triggerReadback(data.product.spoken_confirmation_script);
+        }
       }
     } catch (err) {
       console.error('Failed to process story:', err);
@@ -213,9 +216,10 @@ export default function Home() {
   };
 
   const runPreset = (preset: typeof PRESETS[0]) => {
+    AuditoryReadbackEngine.stop();
     setSelectedPhoto(preset.photo);
     setTranscript(preset.spokenAudio);
-    handleProcessAudioStory(preset.spokenAudio, preset.photo);
+    handleProcessAudioStory(preset.spokenAudio, preset.photo, false);
   };
 
   return (
@@ -296,6 +300,30 @@ export default function Home() {
                 Indian handloom sarees sell for lakhs of rupees, yet master weavers earn pennies because typing locks them out. 
                 Kalai Pechu takes 45 seconds of regional spoken dialect, cleans loom noise, and exports verifiable luxury commerce in 60 seconds.
               </p>
+
+              {/* How Kalai Pechu Works (Clean 4-Step Low-Literacy Flow) */}
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2 text-left">
+                <div className="bg-[#FFFFEB] border border-[#E8DEC8] p-3 rounded-xl">
+                  <span className="w-5 h-5 rounded-full bg-[#0F4A40] text-[#FFFFEB] text-[10px] font-bold flex items-center justify-center mb-1.5">1</span>
+                  <p className="text-xs font-bold text-[#0F4A40]">Snap or Choose</p>
+                  <p className="text-[10px] text-[#6B726C] mt-0.5 leading-snug">Select a craft sample below or click Snap Photo.</p>
+                </div>
+                <div className="bg-[#FFFFEB] border border-[#E8DEC8] p-3 rounded-xl">
+                  <span className="w-5 h-5 rounded-full bg-[#0F4A40] text-[#FFFFEB] text-[10px] font-bold flex items-center justify-center mb-1.5">2</span>
+                  <p className="text-xs font-bold text-[#0F4A40]">Press & Speak</p>
+                  <p className="text-[10px] text-[#6B726C] mt-0.5 leading-snug">Hold the green mic for 30s in your mother tongue.</p>
+                </div>
+                <div className="bg-[#FFFFEB] border border-[#E8DEC8] p-3 rounded-xl">
+                  <span className="w-5 h-5 rounded-full bg-[#0F4A40] text-[#FFFFEB] text-[10px] font-bold flex items-center justify-center mb-1.5">3</span>
+                  <p className="text-xs font-bold text-[#0F4A40]">Listen Back</p>
+                  <p className="text-[10px] text-[#6B726C] mt-0.5 leading-snug">Click Replay Voice Confirmation to hear it verified.</p>
+                </div>
+                <div className="bg-[#FFFFEB] border border-[#E8DEC8] p-3 rounded-xl">
+                  <span className="w-5 h-5 rounded-full bg-[#0F4A40] text-[#FFFFEB] text-[10px] font-bold flex items-center justify-center mb-1.5">4</span>
+                  <p className="text-xs font-bold text-[#0F4A40]">Publish & Print</p>
+                  <p className="text-[10px] text-[#6B726C] mt-0.5 leading-snug">Click Spoken Approval to go live on ONDC & print QR tag.</p>
+                </div>
+              </div>
 
               {/* 1-Click Evaluation Presets for Judges */}
               <div className="pt-2 flex flex-wrap items-center justify-center gap-2">
