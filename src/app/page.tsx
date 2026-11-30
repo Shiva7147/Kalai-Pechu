@@ -25,7 +25,7 @@ const PRESETS = [
     artisan: 'Murugan Krishnamoorthy',
     dialect: 'Tanglish / Tamil Handloom',
     photo: CRAFT_ASSETS.kanchipuram.heroSaree,
-    spokenAudio: "Idhu vandhu pure mulberry pattu saree. Thari la neyya naalu naal aachu paatha. Idhula potrukka peacock border andha engaloda thadha kaalathu design matlab. Natural turmeric dye use pannirukom. Velai 4,500 rupai.",
+    spokenAudio: "Idhu vandhu 100% pure mulberry pattu podavai. Thari la neyya pathinaru naal aachu. Idhula potrukka mayil chakram border engaloda thadha kaalathu heritage design. Suthamaana velli thanga zari potrukom. Velai 42,000 rupai.",
     videoId: CRAFT_ASSETS.kanchipuram.videoDocumentaryId,
     audioSnippet: CRAFT_ASSETS.kanchipuram.audioVoiceNote
   },
@@ -36,7 +36,7 @@ const PRESETS = [
     artisan: 'Palani Sthapathi',
     dialect: 'Tamil Cauvery Delta Dialect',
     photo: CRAFT_ASSETS.swamimalai.heroBronze,
-    spokenAudio: "Idhu Swamimalai panchaloha bronze brass idol. Sthapathi paramparai la ombadhu naal theeyil vaarthu senjathu. Velai 6,800 rupai.",
+    spokenAudio: "Idhu Swamimalai panchaloha bronze brass idol. Sthapathi paramparai la iruvadhu naal theeyil vaarthu senjathu. Velai 28,000 rupai.",
     videoId: CRAFT_ASSETS.swamimalai.videoDocumentaryId,
     audioSnippet: CRAFT_ASSETS.swamimalai.audioVoiceNote
   },
@@ -47,7 +47,7 @@ const PRESETS = [
     artisan: 'Rameshbhai Prajapati',
     dialect: 'Kutchi-Hindi Dialect',
     photo: CRAFT_ASSETS.kutch.heroPottery,
-    spokenAudio: "Arre bhai yeh mitti ka unglazed matka hai. Kutch nadi ki mitti se chakk par 3 din me banaya hai. Iski kimat 3,500 rupaye hai.",
+    spokenAudio: "Arre bhai yeh kutch ka unglazed matka hai. Nadi ki mitti se chakk par saat din me banaya hai. Iski kimat 8,500 rupaye hai.",
     videoId: CRAFT_ASSETS.kutch.videoDocumentaryId,
     audioSnippet: CRAFT_ASSETS.kutch.audioVoiceNote
   }
@@ -433,10 +433,28 @@ export default function Home() {
                       </span>
                     </button>
                   ))}
-                  <div className="w-24 h-24 rounded-xl border-2 border-dashed border-[#DCD3C1] flex flex-col items-center justify-center text-[#6B726C] hover:text-[#0F4A40] hover:border-[#0F4A40] transition cursor-pointer shrink-0 bg-[#FFFFEB]/40">
+                  <label className="w-24 h-24 rounded-xl border-2 border-dashed border-[#DCD3C1] flex flex-col items-center justify-center text-[#6B726C] hover:text-[#0F4A40] hover:border-[#0F4A40] transition cursor-pointer shrink-0 bg-[#FFFFEB]/40">
+                    <input 
+                      type="file" 
+                      accept="image/*" 
+                      capture="environment"
+                      className="hidden" 
+                      onChange={(e) => {
+                        const file = e.target.files?.[0];
+                        if (file) {
+                          const reader = new FileReader();
+                          reader.onload = (event) => {
+                            const result = event.target?.result as string;
+                            setSelectedPhoto(result);
+                            handleProcessAudioStory(PRESETS[0].spokenAudio, result, false);
+                          };
+                          reader.readAsDataURL(file);
+                        }
+                      }}
+                    />
                     <Camera className="w-5 h-5 mb-1" />
                     <span className="text-[10px] font-semibold">Snap Photo</span>
-                  </div>
+                  </label>
                 </div>
               </div>
 
