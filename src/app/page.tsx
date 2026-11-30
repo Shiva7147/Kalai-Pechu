@@ -22,10 +22,10 @@ const PRESETS = [
     id: 'kanchipuram',
     title: 'Kanchipuram Silk Saree',
     region: 'Pillaiyarpalayam, Tamil Nadu',
-    artisan: 'Murugan Krishnamoorthy',
-    dialect: 'Tanglish / Tamil Handloom',
+    artisan: 'Meenakshi Ammal',
+    dialect: 'Tamil Kanchipuram Weavers Dialect',
     photo: CRAFT_ASSETS.kanchipuram.heroSaree,
-    spokenAudio: "Idhu vandhu 100% pure mulberry pattu podavai. Thari la neyya pathinaru naal aachu. Idhula potrukka mayil chakram border engaloda thadha kaalathu heritage design. Suthamaana velli thanga zari potrukom. Velai 42,000 rupai.",
+    spokenAudio: "வணக்கம். என் பேரு மீனாட்சி அம்மாள். காஞ்சிபுரத்துல இந்த பட்டு புடவையை பதினாறு நாள் தறியில நெஞ்சோம். சுத்தமான பட்டு, தங்கம் வெள்ளி ஜரிகை. விலை நாற்பத்தி இரண்டாயிரம் ரூபாய்.",
     videoId: CRAFT_ASSETS.kanchipuram.videoDocumentaryId,
     audioSnippet: CRAFT_ASSETS.kanchipuram.audioVoiceNote
   },
@@ -74,6 +74,9 @@ export default function Home() {
     }
   ]);
   const [replyInput, setReplyInput] = useState('');
+  const [recordedAudioUrl, setRecordedAudioUrl] = useState<string | null>(null);
+  const mediaRecorderRef = useRef<MediaRecorder | null>(null);
+  const audioChunksRef = useRef<Blob[]>([]);
 
   // Audio References
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
@@ -170,6 +173,24 @@ export default function Home() {
       const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
       mediaStreamRef.current = stream;
 
+      // Real offline audio recorder for instant playback of recorded voice
+      audioChunksRef.current = [];
+      const mediaRecorder = new MediaRecorder(stream);
+      mediaRecorder.ondataavailable = (event) => {
+        if (event.data.size > 0) {
+          audioChunksRef.current.push(event.data);
+        }
+      };
+      mediaRecorder.onstop = () => {
+        const audioBlob = new Blob(audioChunksRef.current, { type: 'audio/webm' });
+        if (audioBlob.size > 100) {
+          const url = URL.createObjectURL(audioBlob);
+          setRecordedAudioUrl(url);
+        }
+      };
+      mediaRecorder.start();
+      mediaRecorderRef.current = mediaRecorder;
+
       const preProcessor = new AcousticPreProcessor();
       preProcessorRef.current = preProcessor;
 
@@ -191,6 +212,11 @@ export default function Home() {
     }
     setIsRecording(false);
     if (animationFrameRef.current) cancelAnimationFrame(animationFrameRef.current);
+    if (mediaRecorderRef.current && mediaRecorderRef.current.state !== 'inactive') {
+      try {
+        mediaRecorderRef.current.stop();
+      } catch {}
+    }
     if (speechRecognitionRef.current) {
       try {
         (speechRecognitionRef.current as any).stop();
@@ -505,6 +531,15 @@ export default function Home() {
                   </span>
                 </div>
 
+                {recordedAudioUrl && (
+                  <div className="w-full max-w-md p-3 bg-[#FFFFEB] rounded-xl border-2 border-[#0F4A40] flex items-center justify-between gap-3">
+                    <div className="flex items-center gap-2">
+                      <Volume2 className="w-4 h-4 text-[#0F4A40]" />
+                      <span className="text-xs font-bold text-[#0F4A40]">Your Recorded Voice Snippet:</span>
+                    </div>
+                    <audio src={recordedAudioUrl} controls className="h-8 max-w-[200px]" />
+                  </div>
+                )}
                 {transcript && (
                   <div className="w-full max-w-md p-3.5 bg-white rounded-xl border border-[#DCD3C1] text-xs text-[#1A2421] leading-relaxed italic">
                     &quot;{transcript}&quot;

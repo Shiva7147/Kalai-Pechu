@@ -2,6 +2,7 @@
  * Auditory Readback Engine ("What It Says Back").
  * Dual-Mode Engine:
  * 1. Cloud-grade Ultra-Natural Voice via ElevenLabs / Indic neural audio stream (/api/tts)
+ *    Using Premade Voice ID 'JBFqnCBsd6RMkjVDRZzb' (George - warm, seasoned, deep masculine storyteller tone).
  * 2. Instant Zero-Latency Fallback via Web Speech Synthesis (with Indic regional voice selection ta-IN, hi-IN)
  */
 export class AuditoryReadbackEngine {
@@ -17,40 +18,50 @@ export class AuditoryReadbackEngine {
     try {
       if (onStart) onStart();
 
-      // Attempt ElevenLabs / Neural TTS endpoint first
+      // Request ElevenLabs TTS endpoint with premade George voice
       const res = await fetch('/api/tts', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           text,
-          voiceId: '21m00Tcm4TlvDq8ikWAM', // Rachel / Multilingual
+          voiceId: 'JBFqnCBsd6RMkjVDRZzb', // George (Premade - works on all accounts)
           modelId: 'eleven_multilingual_v2'
         })
       });
 
-      if (res.ok && res.headers.get('content-type')?.includes('audio')) {
+      const contentType = res.headers.get('content-type') || '';
+      
+      if (res.ok && contentType.includes('audio')) {
         const blob = await res.blob();
-        const url = URL.createObjectURL(blob);
-        const audio = new Audio(url);
-        this.currentAudio = audio;
+        if (blob.size > 1000) {
+          const url = URL.createObjectURL(blob);
+          const audio = new Audio();
+          audio.src = url;
+          this.currentAudio = audio;
 
-        audio.onended = () => {
-          URL.revokeObjectURL(url);
-          this.currentAudio = null;
-          if (onEnd) onEnd();
-        };
+          audio.onended = () => {
+            URL.revokeObjectURL(url);
+            this.currentAudio = null;
+            if (onEnd) onEnd();
+          };
 
-        audio.onerror = () => {
-          URL.revokeObjectURL(url);
-          this.currentAudio = null;
-          this.fallbackSpeechSynthesis(text, onStart, onEnd);
-        };
+          audio.onerror = (e) => {
+            console.warn('Audio play error, falling back:', e);
+            URL.revokeObjectURL(url);
+            this.currentAudio = null;
+            this.fallbackSpeechSynthesis(text, onStart, onEnd);
+          };
 
-        await audio.play();
-        return;
+          try {
+            await audio.play();
+            return;
+          } catch (playErr) {
+            console.warn('Autoplay prevented, trying fallback:', playErr);
+          }
+        }
       }
-    } catch {
-      // Network or API failure fallback
+    } catch (err) {
+      console.warn('Network or API failure in ElevenLabs TTS, falling back:', err);
     }
 
     // High-fidelity fallback to regional speech synthesis
@@ -69,12 +80,12 @@ export class AuditoryReadbackEngine {
 
     window.speechSynthesis.cancel();
     const utterance = new SpeechSynthesisUtterance(text);
-    utterance.rate = 0.92; // Deliberate, warm, respectful cadence
-    utterance.pitch = 1.0;
+    utterance.rate = 0.90; // Deliberate, warm, respectful cadence
+    utterance.pitch = 0.95; // Slightly deeper tone
 
     // Detect language intent for regional accents
-    const isTamil = /anna|saree|pattu|velai|thari|ketuten|vanakkam|romba/i.test(text);
-    const isHindi = /bhai|rupai|kaam|vivaran|khatam|namaste/i.test(text);
+    const isTamil = /anna|saree|pattu|velai|thari|ketuten|vanakkam|romba|podavai|rupai/i.test(text);
+    const isHindi = /bhai|rupai|kaam|vivaran|khatam|namaste|bartan/i.test(text);
 
     const voices = window.speechSynthesis.getVoices();
     let preferredVoice = null;

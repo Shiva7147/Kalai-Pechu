@@ -99,7 +99,7 @@ export const VoiceVerificationCard: React.FC<VoiceVerificationCardProps> = ({ pr
                   ? '/artisans/palani-portrait.jpg'
                   : product.craft_type?.toLowerCase().includes('clay') || product.craft_type?.toLowerCase().includes('terracotta')
                   ? '/artisans/rameshbhai-portrait.jpg'
-                  : '/artisans/murugan-portrait.jpg'
+                  : '/artisans/meenakshi-portrait.jpg'
               }
               alt={artisanName}
               className="w-14 h-14 rounded-full object-cover border-2 border-[#0F4A40]"
