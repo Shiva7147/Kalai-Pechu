@@ -21,9 +21,10 @@ export const VoiceVerificationCard: React.FC<VoiceVerificationCardProps> = ({ pr
   const generation = product.artisan_voice_profile?.generation || '3rd Gen Master Weaver';
   const spokenText = product.artisan_voice_profile?.raw_spoken_text || product.spoken_confirmation_script;
 
+  const payoutVal = product?.pricing?.fair_maker_payout ?? product?.pricing?.artisan_payout_inr ?? product?.pricing?.fair_market_inr ?? 28000;
   const originUrl = typeof window !== 'undefined' ? window.location.origin : 'http://localhost:3000';
   // Point QR code directly to the downloadable Passport PDF URL so any phone scanning it gets the full artifact certificate instantly
-  const qrTargetUrl = `${originUrl}/api/passport-pdf?title=${encodeURIComponent(product.title)}&artisan=${encodeURIComponent(artisanName)}&region=${encodeURIComponent(cluster)}&price=${encodeURIComponent(product.pricing.fair_maker_payout.toString())}`;
+  const qrTargetUrl = `${originUrl}/api/passport-pdf?title=${encodeURIComponent(product?.title || 'Kanchipuram Silk')}&artisan=${encodeURIComponent(artisanName)}&region=${encodeURIComponent(cluster)}&price=${encodeURIComponent(String(payoutVal))}`;
 
   const toggleVoicePlayback = () => {
     if (isPlayingVoice) {
@@ -51,7 +52,7 @@ export const VoiceVerificationCard: React.FC<VoiceVerificationCardProps> = ({ pr
   };
 
   const handlePrint = () => {
-    window.open(`/api/passport-pdf?title=${encodeURIComponent(product.title)}&artisan=${encodeURIComponent(artisanName)}&region=${encodeURIComponent(cluster)}&price=${encodeURIComponent(product.pricing.fair_maker_payout.toString())}`, '_blank');
+    window.open(`/api/passport-pdf?title=${encodeURIComponent(product?.title || 'Kanchipuram Silk')}&artisan=${encodeURIComponent(artisanName)}&region=${encodeURIComponent(cluster)}&price=${encodeURIComponent(String(payoutVal))}`, '_blank');
   };
 
   return (
