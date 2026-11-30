@@ -92,7 +92,7 @@ export const VoiceVerificationCard: React.FC<VoiceVerificationCardProps> = ({ pr
         <div className="flex items-start justify-between">
           <div className="flex items-center gap-3">
             <img 
-              src={product.artisan_voice_profile?.portrait_url || "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=400&q=80"}
+              src="/artisans/murugan-portrait.jpg"
               alt={artisanName}
               className="w-14 h-14 rounded-full object-cover border-2 border-[#0F4A40]"
             />

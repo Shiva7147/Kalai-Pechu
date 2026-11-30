@@ -547,7 +547,7 @@ export default function Home() {
                   <div className="p-4 bg-[#FBF9F5] border border-[#E8DEC8] rounded-xl flex items-center justify-between gap-4">
                     <div className="flex items-center gap-4">
                       <img 
-                        src={product.artisan_voice_profile?.portrait_url || CRAFT_ASSETS.kanchipuram.masterPortrait} 
+                        src={CRAFT_ASSETS.kanchipuram.masterPortrait} 
                         alt={product.artisan_voice_profile?.artisan_name || "Murugan Krishnamoorthy"} 
                         className="w-14 h-14 rounded-full object-cover border-2 border-[#0F4A40]"
                       />
