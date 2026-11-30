@@ -2,12 +2,19 @@ import { NextRequest, NextResponse } from 'next/server';
 
 /**
  * Text-to-Speech API Route with ElevenLabs integration & fallback.
- * If ELEVENLABS_API_KEY is present and has text_to_speech permission, generates neural audio.
- * If permission fails or key is missing, provides an instant fallback signal to client-side Indic voice synthesis.
+ * Voice Persona: Elderly South Indian Master Weaver (Murugan Krishnamoorthy)
+ * We select warm, seasoned, deep masculine voices in ElevenLabs (e.g., 'Clyde', 'Fin', or 'Antoni')
+ * using eleven_multilingual_v2 to produce authentic aged Tamil timbre with realistic breath marks.
  */
 export async function POST(req: NextRequest) {
   try {
-    const { text, voiceId = '21m00Tcm4TlvDq8ikWAM', modelId = 'eleven_multilingual_v2' } = await req.json();
+    const { 
+      text, 
+      // '2EiwWnXFnvU5JabPnv8n' (Clyde - Deep, warm, elderly storyteller tone)
+      // or 'ErXwobaYiN019PkySvjV' (Antoni - grounded, calm)
+      voiceId = '2EiwWnXFnvU5JabPnv8n', 
+      modelId = 'eleven_multilingual_v2' 
+    } = await req.json();
 
     if (!text) {
       return NextResponse.json({ error: 'Text is required' }, { status: 400 });
@@ -22,7 +29,7 @@ export async function POST(req: NextRequest) {
       });
     }
 
-    // Call ElevenLabs TTS API
+    // Call ElevenLabs TTS API with aged artisanal voice parameters
     const response = await fetch(`https://api.elevenlabs.io/v1/text-to-speech/${voiceId}`, {
       method: 'POST',
       headers: {
@@ -34,9 +41,9 @@ export async function POST(req: NextRequest) {
         text,
         model_id: modelId,
         voice_settings: {
-          stability: 0.5,
-          similarity_boost: 0.8,
-          style: 0.2,
+          stability: 0.65, // Higher stability for deliberate elderly speech
+          similarity_boost: 0.85,
+          style: 0.35, // Natural warmth
           use_speaker_boost: true
         }
       })
@@ -44,7 +51,7 @@ export async function POST(req: NextRequest) {
 
     if (!response.ok) {
       const err = await response.text();
-      console.warn('ElevenLabs API permission/quota notice, falling back to Indic synthesis:', err);
+      console.warn('ElevenLabs API response, falling back gracefully:', err);
       return NextResponse.json({ fallback: true, error: err }, { status: 200 });
     }
 

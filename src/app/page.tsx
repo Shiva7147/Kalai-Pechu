@@ -261,9 +261,11 @@ export default function Home() {
       <header className="border-b border-[#EADFCB] bg-[#FFFFEB]/90 backdrop-blur sticky top-0 z-30">
         <div className="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between">
           <div className="flex items-center gap-3">
-            <span className="w-9 h-9 rounded-full bg-[#0F4A40] text-[#FFFFEB] flex items-center justify-center font-serif text-lg font-bold">
-              க
-            </span>
+            <img 
+              src="/logo.svg" 
+              alt="Kalai Pechu Logo" 
+              className="w-10 h-10 rounded-full shadow-xs shrink-0" 
+            />
             <div>
               <div className="flex items-center gap-2">
                 <h1 className="font-serif text-lg font-bold tracking-tight text-[#0F4A40]">KALAI PECHU</h1>
@@ -321,17 +323,17 @@ export default function Home() {
         {/* ===================== TAB 1: ARTISAN STUDIO ===================== */}
         {activeTab === 'studio' && (
           <div className="space-y-8">
-            {/* Editorial Hero Statement */}
-            <div className="text-center max-w-2xl mx-auto space-y-3">
-              <span className="text-xs uppercase tracking-widest font-bold text-[#C85A32]">
+            {/* Editorial Hero Statement - Prominently Highlighted */}
+            <div className="text-center max-w-3xl mx-auto space-y-4 pt-2">
+              <span className="inline-block text-xs uppercase tracking-widest font-extrabold px-3 py-1 rounded-full bg-[#C85A32]/10 text-[#C85A32] border border-[#C85A32]/20">
                 Zero-Keyboard Voice Commerce Engine
               </span>
-              <h2 className="font-serif text-3xl sm:text-4xl font-normal text-[#0F4A40] leading-tight">
-                Don’t type. <span className="italic">Just speak your heritage.</span>
+              <h2 className="font-serif text-4xl sm:text-5xl font-bold text-[#0F4A40] leading-tight tracking-tight">
+                Don’t type. <span className="italic text-[#C85A32] underline decoration-[#C85A32]/40 decoration-wavy underline-offset-8">Just speak your heritage.</span>
               </h2>
-              <p className="text-xs sm:text-sm text-[#6B726C] leading-relaxed">
-                Indian handloom sarees sell for lakhs of rupees, yet master weavers earn pennies because typing locks them out. 
-                Kalai Pechu takes 45 seconds of regional spoken dialect, cleans loom noise, and exports verifiable luxury commerce in 60 seconds.
+              <p className="text-sm sm:text-base text-[#4A5568] leading-relaxed max-w-2xl mx-auto font-medium">
+                Traditional Indian sarees and artifacts sell for lakhs online, yet master artisans earn pennies because typing locks them behind the catalogue wall. 
+                <span className="text-[#0F4A40] font-bold"> Kalai Pechu</span> lets you speak naturally for 45 seconds in your mother tongue, cleans workshop noise, and generates certified luxury commerce in 60 seconds.
               </p>
 
               {/* Built with Wispr Flow Tribute Banner */}
