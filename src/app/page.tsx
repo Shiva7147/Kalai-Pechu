@@ -301,6 +301,31 @@ export default function Home() {
                 Kalai Pechu takes 45 seconds of regional spoken dialect, cleans loom noise, and exports verifiable luxury commerce in 60 seconds.
               </p>
 
+              {/* Built with Wispr Flow Tribute Banner */}
+              <div className="bg-[#0F4A40] text-[#FFFFEB] p-4 rounded-xl flex flex-col sm:flex-row items-center justify-between gap-3 shadow-xs">
+                <div className="flex items-center gap-3">
+                  <div className="w-8 h-8 rounded-full bg-[#FFFFEB]/20 flex items-center justify-center font-bold text-sm">
+                    W
+                  </div>
+                  <div>
+                    <h4 className="font-serif font-bold text-sm">Powered by Wispr Flow Acoustic Technology</h4>
+                    <p className="text-[11px] text-[#FFFFEB]/80 leading-snug">
+                      Engineered for high-noise workshops: filters loom clatter, normalizes regional hesitations, and converts spoken numbers to precision specs.
+                    </p>
+                  </div>
+                </div>
+                <div className="text-[11px] font-mono uppercase tracking-wider bg-[#FFFFEB]/15 px-3 py-1.5 rounded-full shrink-0">
+                  Build for Bharat
+                </div>
+              </div>
+
+              {/* Tagline */}
+              <div className="text-center py-1">
+                <blockquote className="font-serif italic text-base sm:text-lg text-[#0F4A40] font-medium">
+                  &ldquo;Artisans cannot type, but they are master storytellers when they speak.&rdquo;
+                </blockquote>
+              </div>
+
               {/* How Kalai Pechu Works (Clean 4-Step Low-Literacy Flow) */}
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2 text-left">
                 <div className="bg-[#FFFFEB] border border-[#E8DEC8] p-3 rounded-xl">

@@ -15,12 +15,12 @@ body {
   overflow-x: hidden;
 }
 
-/* Subtle classical Tamil typography watermark background:
-   Extracts from ancient Sangam literature (Thirukkural, Silappatikaram)
-   celebrating traditional handcrafts, woven fabric (ஆடை), and sculpture (சிற்பம்).
+/* Multilingual Heritage Typography Watermark:
+   Subtle celebration of traditional Indian crafts across Tamil, Hindi, Bengali, Telugu, Gujarati, and Sanskrit.
+   Keywords: கைவினை (Handicraft), शिल्प (Craft), कारीगरी (Artistry), তাঁত (Handloom), నేత (Weave), કલા (Art), कलाப்பேச்சு (Art Spoken).
 */
 body::before {
-  content: "கைவினை கலைத்திறன் ஆடை நெசவு மரபு தறி தங்கம் சிற்பம் காஞ்சிபுரம் கலைப்பேச்சு தொன்மை பொன்மலர்";
+  content: "கைவினை • शिल्प कला • তাঁত শিল্প • నేత కళ • હાથવણાટ • ஆடை மரபு • कारीगरी • காஞ்சிபுரம் • பொன்மலர் • స్వదేశీ • হস্তশিল্প • KALAI PECHU";
   position: fixed;
   top: 0;
   left: 0;
@@ -28,12 +28,12 @@ body::before {
   height: 100vh;
   z-index: 0;
   pointer-events: none;
-  font-family: 'Noto Serif Tamil', 'Latha', 'Mukta Malar', serif;
-  font-size: 5rem;
-  line-height: 1.6;
+  font-family: system-ui, -apple-system, 'Noto Serif Tamil', 'Noto Serif Devanagari', 'Noto Serif Bengali', serif;
+  font-size: 4.2rem;
+  line-height: 1.7;
   font-weight: 700;
   color: #0F4A40;
-  opacity: 0.022;
+  opacity: 0.024;
   word-wrap: break-word;
   white-space: normal;
   overflow: hidden;

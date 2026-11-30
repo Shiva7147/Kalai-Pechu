@@ -21,34 +21,35 @@ export const VoiceVerificationCard: React.FC<VoiceVerificationCardProps> = ({ pr
   const generation = product.artisan_voice_profile?.generation || '3rd Gen Master Weaver';
   const spokenText = product.artisan_voice_profile?.raw_spoken_text || product.spoken_confirmation_script;
 
-  const originUrl = typeof window !== 'undefined' ? window.location.origin : 'https://kalaipéchu.artisans.org';
+  const originUrl = typeof window !== 'undefined' ? window.location.origin : 'http://localhost:3000';
   const qrTargetUrl = `${originUrl}/verify/${product.product_id}`;
 
   const toggleVoicePlayback = () => {
-    if (!audioRef.current) return;
     if (isPlayingVoice) {
-      audioRef.current.pause();
+      if (audioRef.current) audioRef.current.pause();
+      if ('speechSynthesis' in window) window.speechSynthesis.cancel();
       setIsPlayingVoice(false);
     } else {
-      audioRef.current.play().then(() => {
+      if ('speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+        const u = new SpeechSynthesisUtterance(spokenText);
+        u.lang = 'ta-IN';
+        u.rate = 0.9;
+        const voices = window.speechSynthesis.getVoices();
+        const match = voices.find(v => v.lang.startsWith('ta') || v.lang.includes('IN'));
+        if (match) u.voice = match;
+        u.onend = () => setIsPlayingVoice(false);
+        u.onerror = () => setIsPlayingVoice(false);
+        window.speechSynthesis.speak(u);
         setIsPlayingVoice(true);
-      }).catch(err => {
-        console.warn('Audio play fallback:', err);
-        // Fallback to speech synthesis if audio file stream fails
-        if ('speechSynthesis' in window) {
-          const u = new SpeechSynthesisUtterance(spokenText);
-          u.lang = 'ta-IN';
-          u.rate = 0.9;
-          u.onend = () => setIsPlayingVoice(false);
-          window.speechSynthesis.speak(u);
-          setIsPlayingVoice(true);
-        }
-      });
+      } else if (audioRef.current) {
+        audioRef.current.play().then(() => setIsPlayingVoice(true)).catch(() => setIsPlayingVoice(false));
+      }
     }
   };
 
   const handlePrint = () => {
-    window.print();
+    window.open(`/api/passport-pdf?title=${encodeURIComponent(product.title)}&artisan=${encodeURIComponent(artisanName)}&region=${encodeURIComponent(cluster)}&price=${encodeURIComponent(product.pricing.fair_maker_payout.toString())}`, '_blank');
   };
 
   return (
