@@ -1,0 +1,7 @@
+file 'd:/HACKATHONS/kalai-pechu/public/video/segments/scene_01.mp4'
+file 'd:/HACKATHONS/kalai-pechu/public/video/segments/scene_02.mp4'
+file 'd:/HACKATHONS/kalai-pechu/public/video/segments/scene_03.mp4'
+file 'd:/HACKATHONS/kalai-pechu/public/video/segments/scene_04.mp4'
+file 'd:/HACKATHONS/kalai-pechu/public/video/segments/scene_05.mp4'
+file 'd:/HACKATHONS/kalai-pechu/public/video/segments/scene_06.mp4'
+file 'd:/HACKATHONS/kalai-pechu/public/video/segments/scene_07.mp4'
