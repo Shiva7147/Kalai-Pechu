@@ -22,7 +22,8 @@ export const VoiceVerificationCard: React.FC<VoiceVerificationCardProps> = ({ pr
   const spokenText = product.artisan_voice_profile?.raw_spoken_text || product.spoken_confirmation_script;
 
   const originUrl = typeof window !== 'undefined' ? window.location.origin : 'http://localhost:3000';
-  const qrTargetUrl = `${originUrl}/verify/${product.product_id}`;
+  // Point QR code directly to the downloadable Passport PDF URL so any phone scanning it gets the full artifact certificate instantly
+  const qrTargetUrl = `${originUrl}/api/passport-pdf?title=${encodeURIComponent(product.title)}&artisan=${encodeURIComponent(artisanName)}&region=${encodeURIComponent(cluster)}&price=${encodeURIComponent(product.pricing.fair_maker_payout.toString())}`;
 
   const toggleVoicePlayback = () => {
     if (isPlayingVoice) {

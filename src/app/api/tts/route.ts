@@ -2,17 +2,15 @@ import { NextRequest, NextResponse } from 'next/server';
 
 /**
  * Text-to-Speech API Route with ElevenLabs integration & fallback.
- * Voice Persona: Elderly South Indian Master Weaver (Murugan Krishnamoorthy)
- * We select warm, seasoned, deep masculine voices in ElevenLabs (e.g., 'Clyde', 'Fin', or 'Antoni')
- * using eleven_multilingual_v2 to produce authentic aged Tamil timbre with realistic breath marks.
+ * Uses official Premade Voice ID 'JBFqnCBsd6RMkjVDRZzb' (George - warm, deep, seasoned masculine tone).
+ * Compatible with ALL ElevenLabs plans including free tier.
+ * Model 'eleven_multilingual_v2' natively speaks Tamil, Hindi, and Indian English with authentic cadence.
  */
 export async function POST(req: NextRequest) {
   try {
     const { 
       text, 
-      // '2EiwWnXFnvU5JabPnv8n' (Clyde - Deep, warm, elderly storyteller tone)
-      // or 'ErXwobaYiN019PkySvjV' (Antoni - grounded, calm)
-      voiceId = '2EiwWnXFnvU5JabPnv8n', 
+      voiceId = 'JBFqnCBsd6RMkjVDRZzb', // Premade George (Elderly/Seasoned masculine storyteller, works on all plans)
       modelId = 'eleven_multilingual_v2' 
     } = await req.json();
 
@@ -29,7 +27,7 @@ export async function POST(req: NextRequest) {
       });
     }
 
-    // Call ElevenLabs TTS API with aged artisanal voice parameters
+    // Call ElevenLabs TTS API with premade voice available to all accounts
     const response = await fetch(`https://api.elevenlabs.io/v1/text-to-speech/${voiceId}`, {
       method: 'POST',
       headers: {
@@ -41,9 +39,9 @@ export async function POST(req: NextRequest) {
         text,
         model_id: modelId,
         voice_settings: {
-          stability: 0.65, // Higher stability for deliberate elderly speech
-          similarity_boost: 0.85,
-          style: 0.35, // Natural warmth
+          stability: 0.55,
+          similarity_boost: 0.80,
+          style: 0.30,
           use_speaker_boost: true
         }
       })
