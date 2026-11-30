@@ -31,20 +31,21 @@ export const VoiceVerificationCard: React.FC<VoiceVerificationCardProps> = ({ pr
       if ('speechSynthesis' in window) window.speechSynthesis.cancel();
       setIsPlayingVoice(false);
     } else {
-      if ('speechSynthesis' in window) {
-        window.speechSynthesis.cancel();
-        const u = new SpeechSynthesisUtterance(spokenText);
-        u.lang = 'ta-IN';
-        u.rate = 0.9;
-        const voices = window.speechSynthesis.getVoices();
-        const match = voices.find(v => v.lang.startsWith('ta') || v.lang.includes('IN'));
-        if (match) u.voice = match;
-        u.onend = () => setIsPlayingVoice(false);
-        u.onerror = () => setIsPlayingVoice(false);
-        window.speechSynthesis.speak(u);
-        setIsPlayingVoice(true);
-      } else if (audioRef.current) {
-        audioRef.current.play().then(() => setIsPlayingVoice(true)).catch(() => setIsPlayingVoice(false));
+      // Play pre-bundled authentic ElevenLabs Tamil audio file directly
+      if (audioRef.current) {
+        audioRef.current.play().then(() => {
+          setIsPlayingVoice(true);
+        }).catch(() => {
+          if ('speechSynthesis' in window) {
+            window.speechSynthesis.cancel();
+            const u = new SpeechSynthesisUtterance(spokenText);
+            u.lang = 'ta-IN';
+            u.rate = 0.9;
+            u.onend = () => setIsPlayingVoice(false);
+            window.speechSynthesis.speak(u);
+            setIsPlayingVoice(true);
+          }
+        });
       }
     }
   };
@@ -93,7 +94,13 @@ export const VoiceVerificationCard: React.FC<VoiceVerificationCardProps> = ({ pr
         <div className="flex items-start justify-between">
           <div className="flex items-center gap-3">
             <img 
-              src="/artisans/murugan-portrait.jpg"
+              src={
+                product.craft_type?.toLowerCase().includes('brass') || product.craft_type?.toLowerCase().includes('bronze')
+                  ? '/artisans/palani-portrait.jpg'
+                  : product.craft_type?.toLowerCase().includes('clay') || product.craft_type?.toLowerCase().includes('terracotta')
+                  ? '/artisans/rameshbhai-portrait.jpg'
+                  : '/artisans/murugan-portrait.jpg'
+              }
               alt={artisanName}
               className="w-14 h-14 rounded-full object-cover border-2 border-[#0F4A40]"
             />

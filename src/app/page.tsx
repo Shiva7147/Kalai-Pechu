@@ -585,8 +585,14 @@ export default function Home() {
                   <div className="p-4 bg-[#FBF9F5] border border-[#E8DEC8] rounded-xl flex items-center justify-between gap-4">
                     <div className="flex items-center gap-4">
                       <img 
-                        src={CRAFT_ASSETS.kanchipuram.masterPortrait} 
-                        alt={product.artisan_voice_profile?.artisan_name || "Murugan Krishnamoorthy"} 
+                        src={
+                          product.craft_type?.toLowerCase().includes('brass') || product.craft_type?.toLowerCase().includes('bronze')
+                            ? CRAFT_ASSETS.swamimalai.masterPortrait
+                            : product.craft_type?.toLowerCase().includes('clay') || product.craft_type?.toLowerCase().includes('terracotta')
+                            ? CRAFT_ASSETS.kutch.masterPortrait
+                            : CRAFT_ASSETS.kanchipuram.masterPortrait
+                        } 
+                        alt={product.artisan_voice_profile?.artisan_name || "Artisan"} 
                         className="w-14 h-14 rounded-full object-cover border-2 border-[#0F4A40]"
                       />
                       <div>
