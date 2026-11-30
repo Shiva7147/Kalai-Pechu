@@ -132,6 +132,33 @@ export default function Home() {
   const startRecording = async () => {
     try {
       setTranscript('');
+      
+      // Initialize real Web Speech Recognition for live audio-to-text
+      const SpeechRecognition = (window as any).SpeechRecognition || (window as any).webkitSpeechRecognition;
+      if (SpeechRecognition) {
+        const recognition = new SpeechRecognition();
+        recognition.continuous = true;
+        recognition.interimResults = true;
+        recognition.lang = 'ta-IN'; // Default to Tamil, falls back to multilingual recognition
+        
+        recognition.onresult = (event: any) => {
+          let currentTranscript = '';
+          for (let i = 0; i < event.results.length; i++) {
+            currentTranscript += event.results[i][0].transcript;
+          }
+          if (currentTranscript.trim()) {
+            setTranscript(currentTranscript);
+          }
+        };
+
+        recognition.onerror = (e: any) => {
+          console.warn('Speech recognition warning:', e);
+        };
+
+        recognition.start();
+        speechRecognitionRef.current = recognition;
+      }
+
       const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
       mediaStreamRef.current = stream;
 
@@ -152,6 +179,12 @@ export default function Home() {
   const stopRecording = () => {
     setIsRecording(false);
     if (animationFrameRef.current) cancelAnimationFrame(animationFrameRef.current);
+    if (speechRecognitionRef.current) {
+      try {
+        (speechRecognitionRef.current as any).stop();
+      } catch {}
+      speechRecognitionRef.current = null;
+    }
     if (mediaStreamRef.current) {
       mediaStreamRef.current.getTracks().forEach(track => track.stop());
     }
